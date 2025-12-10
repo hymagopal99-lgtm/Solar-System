@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System Matching Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="glass-panel login-panel">
+                <h1>Solar System Match</h1>
+                <p>Match the planets to their rank by size (Largest to Smallest)</p>
+                <input type="text" id="username-input" placeholder="Enter your name" autocomplete="off">
+                <button id="start-btn" class="primary-btn">Start Game</button>
+                
+                <div class="history-preview">
+                    <h3>Recent Scores</h3>
+                    <ul id="history-list-preview"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <header class="game-header">
+                <div class="user-info">
+                    <span id="player-name">Player</span>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <span class="label">Score</span>
+                        <span id="score" class="value">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Time</span>
+                        <span id="timer" class="value">00:00</span>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button id="pause-btn" class="icon-btn" title="Pause">⏸️</button>
+                    <button id="restart-btn" class="icon-btn" title="Restart">🔄</button>
+                    <button id="exit-btn" class="icon-btn" title="Exit">🚪</button>
+                </div>
+            </header>
+
+            <div class="game-area">
+                <div class="pane left-pane">
+                    <h2>Planets</h2>
+                    <div id="planets-list" class="items-list">
+                        <!-- Planets will be injected here -->
+                    </div>
+                </div>
+                <div class="pane right-pane">
+                    <h2>Rank (Size)</h2>
+                    <div id="ranks-list" class="items-list">
+                        <!-- Ranks will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pause-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2>Game Paused</h2>
+                <button id="resume-btn" class="primary-btn">Resume</button>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2>Game Completed!</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Time Taken: <span id="final-time">00:00</span></p>
+                <div class="modal-actions">
+                    <button id="play-again-btn" class="primary-btn">Play Again</button>
+                    <button id="exit-game-btn" class="secondary-btn">Exit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
